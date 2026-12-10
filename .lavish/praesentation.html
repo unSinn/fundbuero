@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de" data-lavish-annotate="off">
+<head>
+<meta charset="utf-8">
+<title>Fundbüro mit Lavish – AI-Arbeitsgruppe</title>
+<style>
+:root{--p:#2f5d50;--s1:#f4f1ea;--s2:#ece6d6;--a:#e0a030;--t:#1f2a26;--m:#5d6b65}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--s2);color:var(--t);height:100vh;overflow:hidden}
+.slide{display:none;height:100vh;padding:56px 80px 72px;background:var(--s1);flex-direction:column}
+.slide.on{display:flex}
+h1{font-size:46px;margin:0 0 12px;color:var(--p)}
+h2{font-size:36px;margin:0 0 24px;color:var(--p);border-bottom:4px solid var(--a);padding-bottom:10px;display:inline-block;align-self:flex-start}
+p,li{font-size:24px;line-height:1.5}
+.sub{font-size:26px;color:var(--m)}
+ul{margin:0;padding-left:28px}
+li{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.card{background:#fff;border:1px solid #d9d2bf;border-radius:12px;padding:20px 24px}
+.card h3{margin:0 0 8px;color:var(--p);font-size:24px}
+.card p,.card li{font-size:20px;margin:0 0 6px}
+.tag{display:inline-block;background:var(--a);color:#fff;border-radius:6px;padding:2px 10px;font-size:16px;margin-right:8px}
+a.link{display:block;text-decoration:none;color:inherit}
+a.link:hover{border-color:var(--p)}
+code{background:var(--s2);padding:2px 6px;border-radius:4px;font-size:.9em}
+.cover{justify-content:center}
+.nav{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:16px;color:var(--m)}
+.nav button{font-size:16px;border:1px solid var(--p);background:#fff;color:var(--p);border-radius:6px;padding:4px 14px;cursor:pointer;margin:0 6px}
+.time{position:fixed;top:18px;right:28px;color:var(--m);font-size:16px}
+</style>
+</head>
+<body>
+
+<section class="slide on cover">
+  <h1>Fundbüro in einer Session</h1>
+  <p class="sub">Domäne, UI-Prototyp und DDD-Architektur mit Lavish und einem AI-Agenten</p>
+  <p class="sub" style="font-size:20px">AI-Arbeitsgruppe · 5 Min Präsentation + 2 Min Demo</p>
+</section>
+
+<section class="slide">
+  <h2>Was ist Lavish?</h2>
+  <ul>
+    <li>Der Agent erzeugt <b>HTML-Seiten</b> statt langer Chat-Texte (Tabellen, Diagramme, Prototypen).</li>
+    <li>Die Seite öffnet im <b>Browser</b>. Wir können darauf <b>annotieren</b> oder Formulare ausfüllen.</li>
+    <li>Das Feedback geht strukturiert zurück an den Agenten (<code>lavish-axi poll</code>), der die Seite anpasst.</li>
+    <li>Ergebnis: ein <b>Review-Loop</b> wie ein Workshop-Whiteboard, aber persistent und versionierbar.</li>
+  </ul>
+  <p class="sub" style="margin-top:24px">Wir haben es genutzt für: Fragerunden («Grill-me»), UI-Prototyp, Architektur-Review.</p>
+</section>
+
+<section class="slide">
+  <h2>Entstandene Artefakte</h2>
+  <div class="cols">
+    <a class="link card" href="grill.html" target="_blank">
+      <h3>1 · Grill-me Fragerunden</h3>
+      <p><code>.lavish/grill.html</code></p>
+      <p>Radio-Fragen mit Notizfeld. Runde 3 (S1–S6) noch offen.</p>
+    </a>
+    <a class="link card" href="ui.html" target="_blank">
+      <h3>2 · UI-Prototyp</h3>
+      <p><code>.lavish/ui.html</code></p>
+      <p>Klickbar, 5 Ansichten, Palette «Wald &amp; Sand».</p>
+    </a>
+    <a class="link card" href="arch.html" target="_blank">
+      <h3>3 · Architektur (DDD)</h3>
+      <p><code>.lavish/arch.html</code></p>
+      <p>Bounded Context, Zielbild Persistenz, Onion, Aggregate. Fragen A1–A8.</p>
+    </a>
+    <div class="card">
+      <h3>4 · Dokumente im Repo</h3>
+      <p><code>docs/entscheidungen.md</code>: Entscheide Runden 1–2</p>
+      <p><code>docs/architektur.md</code>: arc42-Entwurf</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Learnings mit Lavish</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Beobachtete Vorteile</h3>
+      <ul>
+        <li><b>Gezielt klicken:</b> dem Modell punktgenau sagen, wo man etwas ergänzen möchte</li>
+        <li><b>Visuell mächtiger als die CLI:</b> Diagramme, Prototypen, Tabellen</li>
+        <li>Visuelles Feedback: «Farbe gefällt nicht» → 3 Paletten → Entscheid</li>
+        <li>Strukturierte Antworten statt Chat-Wust</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Beobachtete Nachteile</h3>
+      <ul>
+        <li><b>Technisches Setup ist eigenwillig:</b> Poll im Hintergrund gestorben → Status blieb «Working», Disconnect braucht <code>--reopen</code></li>
+        <li><b>Skill muss installiert werden</b> (plus <code>npx lavish-axi</code>)</li>
+        <li><b>Möglicherweise mehr Tokens:</b> HTML/SVG statt kurzer Text-Antwort, dazu Polls und Neu-Generierung</li>
+        <li>Ein JS-Syntaxfehler legte den Umschalter lahm</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Demo (2 Min)</h2>
+  <ul>
+    <li>Prototyp öffnen: <a href="ui.html" target="_blank">ui.html</a> – Fund melden, Suche, Intern-Detail</li>
+    <li>Architektur: <a href="arch.html" target="_blank">arch.html</a> – Onion-Diagramm</li>
+    <li>Live: Kommentar annotieren oder Frage beantworten → Agent passt die Seite an</li>
+    <li>Danach Diskussion: Wo setzen wir Lavish in unseren Teams ein?</li>
+  </ul>
+</section>
+
+<div class="time" id="cnt">1 / 5</div>
+<div class="nav"><button id="prev">← Zurück</button> Pfeiltasten oder Klick <button id="next">Weiter →</button></div>
+<script>
+var s=[].slice.call(document.querySelectorAll('.slide')),i=0;
+function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,k){e.classList.toggle('on',k===i)});document.getElementById('cnt').textContent=(i+1)+' / '+s.length}
+document.getElementById('prev').onclick=function(){show(i-1)};
+document.getElementById('next').onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+</script>
+</body>
+</html>

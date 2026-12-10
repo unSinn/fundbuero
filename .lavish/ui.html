@@ -1,0 +1,70 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Fundbüro UI-Entwurf</title>
+<style>
+
+:root{--bg:#f4f1ea;--tx:#2b2a28;--pri:#2f5d50;--on:#fff;--navtx:#cfe0d8;--card:#fffdf8;--bd:#e4ddcc;--btn:#2f5d50;--btntx:#fff;--sec:#ece6d6;--acc:#e0a030;--accon:#2b2a28;--hi:#e8f1ec;--hib:#b9d4c6;--hit:#27493f;--wa:#fbefd2;--wab:#e8c872;--wat:#7a5410;--s1:#d6e8df;--s1t:#27493f;--s2:#f6e2b5;--s2t:#7a5410;--s3:#e6e1d4;--s3t:#5a574f;--r:14px}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;background:var(--bg);color:var(--tx)}
+header{background:var(--pri);color:var(--on);padding:14px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0 16px 0 0}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;color:var(--navtx);border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--card);color:var(--pri);font-weight:600}
+.tag{margin-left:auto;font-size:12px;background:var(--acc);color:var(--accon);padding:2px 8px;border-radius:99px}
+main{max-width:960px;margin:0 auto;padding:24px 20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--bd);padding:20px;margin-bottom:16px;min-width:0}
+h2{margin:0 0 4px;font-size:22px}.sub{color:#6b7280;margin:0 0 16px}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:var(--card);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.btn{background:var(--btn);color:var(--btntx);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font:inherit;margin-top:16px}
+.btn.sec{background:var(--sec);color:var(--tx)}
+.hint{background:var(--hi);border:1px solid var(--hib);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--hit);margin-top:12px}
+.warn{background:var(--wa);border-color:var(--wab);color:var(--wat)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee;font-size:14px;vertical-align:top}
+th{color:#6b7280;font-weight:600;font-size:12px;text-transform:uppercase}
+.b{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.gef{background:var(--s1);color:var(--s1t)}.zug{background:var(--s2);color:var(--s2t)}.abg{background:var(--s3);color:var(--s3t)}
+.res{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--bd);border-radius:10px;margin-bottom:10px}
+.res small{color:#6b7280;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat div{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px}.stat b{font-size:26px;display:block}
+</style></head><body>
+<header><h1>🔎 Fundbüro</h1>
+<nav><button class="on" data-t="start">Start (öffentlich)</button><button data-t="melden">Fund melden</button><button data-t="suche">Verloren? Suchen</button><button data-t="intern">Intern: Übersicht</button><button data-t="detail">Intern: Detail</button></nav>
+<span class="tag">Entwurf – Annahmen im Gelb</span></header>
+<main>
+<section id="start" class="on"><div class="card"><h2>Etwas gefunden oder verloren?</h2><p class="sub">Das Fundbüro führt ein öffentliches Register. Du behältst den Fund, wir vermitteln den Kontakt.</p>
+<div class="row"><button class="btn" onclick="go('melden')">Ich habe etwas gefunden</button><button class="btn sec" onclick="go('suche')">Ich habe etwas verloren</button></div></div>
+<div class="hint warn">Annahme: Startseite trennt die zwei öffentlichen Wege (R2, R5). Mitarbeitende nutzen /intern ohne Login (R6).</div></section>
+
+<section id="melden"><div class="card"><h2>Fund melden</h2><p class="sub">Die Meldung ist sofort im Register sichtbar.</p>
+<div class="grid"><div><label>Kategorie</label><select><option>Schlüssel</option><option>Handy</option><option>Portemonnaie</option><option>Ausweis</option><option>Kleidung</option><option>Sonstiges</option></select></div>
+<div><label>Funddatum</label><input type="date" value="2026-12-10"></div></div>
+<label>Beschreibung</label><textarea rows="3" placeholder="z. B. schwarzer Rucksack mit Aufnäher"></textarea>
+<label>Fundort</label><input placeholder="Strasse / Ort">
+<label>Kontakt (optional)</label><input placeholder="E-Mail, wird nie öffentlich angezeigt">
+<div class="hint warn">Anonym möglich (R3). Wenn kein Kontakt angegeben ist, ist Rückmeldung nicht möglich → offene Frage S1.</div>
+<div class="hint warn">Offen: Captcha / Rate-Limit (S4), kein Foto (R1), Aufbewahrungsort: „bleibt bei Finder:in“ (R4).</div>
+<button class="btn">Fund melden</button></div></section>
+
+<section id="suche"><div class="card"><h2>Fundstücke suchen</h2>
+<div class="grid"><div><label>Suchbegriff</label><input value="Rucksack"></div><div><label>Kategorie</label><select><option>Alle</option><option>Sonstiges</option></select></div></div>
+<div class="res" style="margin-top:16px"><div><b>Schwarzer Rucksack mit Aufnäher</b><small>Sonstiges · gefunden 08.12.2026 · Fundort: Bern, Bahnhofplatz</small></div><button class="btn sec" style="margin:0" onclick="go('detail')">Mein Fund?</button></div>
+<div class="res"><div><b>Rucksack, blau</b><small>Sonstiges · gefunden 02.12.2026 · Fundort: Bern, Länggasse</small></div><button class="btn sec" style="margin:0">Mein Fund?</button></div>
+<div class="hint warn">Volle Suche (R5): Hier ist der exakte Fundort sichtbar – jede:r könnte so Besitz behaupten (S3).</div></div></section>
+
+<section id="intern"><div class="stat"><div><b>12</b>Gefunden</div><div><b>5</b>Zugeordnet</div><div><b>3</b>Abgelaufen</div></div>
+<div class="card"><h2>Alle Meldungen</h2><p class="sub">/intern, ohne Login im Prototyp</p>
+<div class="row" style="margin-bottom:12px"><input style="max-width:260px" placeholder="Suchen …"><select style="max-width:180px"><option>Alle Status</option></select></div>
+<table><tr><th>Nr</th><th>Beschreibung</th><th>Datum</th><th>Kontakt</th><th>Status</th></tr>
+<tr onclick="go('detail')" style="cursor:pointer"><td>F-012</td><td>Schwarzer Rucksack</td><td>08.12.</td><td>anonym</td><td><span class="b gef">Gefunden</span></td></tr>
+<tr><td>F-011</td><td>Schlüsselbund, 3 Schlüssel</td><td>07.12.</td><td>anna@…</td><td><span class="b zug">Zugeordnet</span></td></tr>
+<tr><td>F-010</td><td>Handy, Hülle rot</td><td>01.12.</td><td>anonym</td><td><span class="b gef">Gefunden</span></td></tr>
+<tr><td>F-004</td><td>Portemonnaie</td><td>12.06.</td><td>anonym</td><td><span class="b abg">Abgelaufen</span></td></tr></table></div>
+<div class="hint warn">Annahme: Status „Gefunden → Zugeordnet → Abgelaufen“ (S2, S6 offen).</div></section>
+
+<section id="detail"><div class="card"><h2>F-012 · Schwarzer Rucksack mit Aufnäher <span class="b gef">Gefunden</span></h2><p class="sub">gemeldet 08.12.2026 · Kategorie Sonstiges · Fundort Bern, Bahnhofplatz · Kontakt: anonym</p>
+<div class="grid"><div><label>Anfragen von Suchenden</label><div class="res"><div><b>m.muster@…</b><small>„Rucksack hat Schlüsselanhänger Giraffe“</small></div><div class="row"><button class="btn sec" style="margin:0">Passt</button><button class="btn sec" style="margin:0">Ablehnen</button></div></div></div>
+<div><label>Aktionen</label><div class="row"><button class="btn" style="margin-top:0">Als zugeordnet markieren</button><button class="btn sec" style="margin-top:0">Abgelaufen setzen</button></div></div></div>
+<div class="hint warn">Idee: Besitznachweis über ein verborgenes Merkmal (S3). Bei anonymer Meldung kann das Fundbüro nur den Status ändern, nicht vermitteln (S1).</div></div></section>
+</main>
+<script>function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t))</script></body></html>
