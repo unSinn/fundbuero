@@ -1,0 +1,25 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+
+# Quarkus local tooling
+.quarkus/cli/plugins/
+.certs/
+
+# Editors / OS
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+.env
+.env.*
+!.env.example
